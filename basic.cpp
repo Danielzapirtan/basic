@@ -4,10 +4,12 @@
 
 using namespace std;
 
+const int TOKEN_MAX_LEN = 80;
+
 class CToken {
 	private:
 		int size;
-		char *text;
+		char text[TOKEN_MAX_LEN];
 	public:
 		CToken() {
 			size = 0;
@@ -15,7 +17,10 @@ class CToken {
 		}
 		CToken(const char *src) {
 			size = sizeof(src);
-			text = new *char[size];
+			if (size > TOKEN_MAX_LEN) {
+				size = TOKEN_MAX_LEN;
+				src[TOKEN_MAX_LEN] = '\0';
+			}
 			sprintf(text, "%s\0", src);
 		}
 };
